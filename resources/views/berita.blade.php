@@ -19,7 +19,7 @@
                 Penulis: {{ $berita->penulis }}
             </h5>
 
-            <p>{{ $berita->isi }}</p>
+            <p>{{ $berita->konten }}</p>
         </div>
     </div>
 @endforeach
