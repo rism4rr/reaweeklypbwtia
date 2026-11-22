@@ -17,7 +17,13 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('beritas', function (Blueprint $table) {
-            $table->dropColumn('penulis');
+            $table->id();
+            $table->string('judul');
+            $table->string('slug');
+            $table->string('penulis');
+            $table->taxt('konten');
+
+            $table->timestamps();
         });
     }
 };
