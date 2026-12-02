@@ -1,6 +1,7 @@
 <?php
 
 namespace Database\Seeders;
+
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -12,9 +13,10 @@ class MahasiswaSeeder extends Seeder
             [
                 'nama' => 'Umarr',
                 'nim' => '1234252978',
-                'prodi' => 'Teknik Msein',
+                'prodi' => 'Teknologi Informasi',
                 'email' => 'uma@gmail.com',
                 'nohp' => '081234567890',
+                'foto' => 'umarr.jpg',
             ],
             [
                 'nama' => 'Fai',
@@ -22,6 +24,7 @@ class MahasiswaSeeder extends Seeder
                 'prodi' => 'Kebidanan',
                 'email' => 'fairus@gmail.com',
                 'nohp' => '081234567891',
+                'foto' => 'fai.jpg',
             ],
             [
                 'nama' => 'Risma',
@@ -29,6 +32,7 @@ class MahasiswaSeeder extends Seeder
                 'prodi' => 'Teknologi Informasi',
                 'email' => 'risma@gmail.com',
                 'nohp' => '081234567892',
+                'foto' => 'risma.jpg',
             ],
         ]);
     }

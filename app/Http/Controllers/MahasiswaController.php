@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 class MahasiswaController extends Controller
 {
-    // Menampilkan semua data mahasiswa
+    // Menampilkan data mahasiswa
     public function index()
     {
         $datas = DB::table('mahasiswas')->get();
@@ -15,7 +15,7 @@ class MahasiswaController extends Controller
         return view('mahasiswa', compact('datas'));
     }
 
-    // Menampilkan halaman tambah mahasiswa
+    // Halaman tambah mahasiswa
     public function create()
     {
         return view('tambahmahasiswa');
@@ -26,10 +26,11 @@ class MahasiswaController extends Controller
     {
         $request->validate([
             'nama' => 'required',
-            'nim' => 'required',
+            'nim' => 'required|unique:mahasiswas,nim',
             'prodi' => 'required',
             'email' => 'required|email|unique:mahasiswas,email',
             'nohp' => 'required',
+            'foto' => 'required|string',
         ]);
 
         DB::table('mahasiswas')->insert([
@@ -38,16 +39,19 @@ class MahasiswaController extends Controller
             'prodi' => $request->prodi,
             'email' => $request->email,
             'nohp' => $request->nohp,
+            'foto' => $request->foto,
         ]);
 
-        return redirect('/datamahasiswa')
+        return redirect()->route('datamhs')
             ->with('success', 'Data mahasiswa berhasil ditambahkan!');
     }
 
-    // Menampilkan halaman edit mahasiswa
+    // Halaman edit mahasiswa
     public function edit($id)
     {
-        $data = DB::table('mahasiswas')->where('id', $id)->first();
+        $data = DB::table('mahasiswas')
+            ->where('id', $id)
+            ->first();
 
         if (!$data) {
             abort(404);
@@ -56,35 +60,57 @@ class MahasiswaController extends Controller
         return view('editmahasiswa', compact('data'));
     }
 
-    // Menyimpan perubahan data mahasiswa
+    // Memperbarui data mahasiswa
     public function update(Request $request, $id)
     {
         $request->validate([
             'nama' => 'required',
-            'nim' => 'required',
+            'nim' => 'required|unique:mahasiswas,nim,' . $id,
             'prodi' => 'required',
             'email' => 'required|email|unique:mahasiswas,email,' . $id,
             'nohp' => 'required',
+            'foto' => 'required|string',
         ]);
 
-        DB::table('mahasiswas')->where('id', $id)->update([
-            'nama' => $request->nama,
-            'nim' => $request->nim,
-            'prodi' => $request->prodi,
-            'email' => $request->email,
-            'nohp' => $request->nohp,
-        ]);
+        $data = DB::table('mahasiswas')
+            ->where('id', $id)
+            ->first();
 
-        return redirect('/datamahasiswa')
+        if (!$data) {
+            abort(404);
+        }
+
+        DB::table('mahasiswas')
+            ->where('id', $id)
+            ->update([
+                'nama' => $request->nama,
+                'nim' => $request->nim,
+                'prodi' => $request->prodi,
+                'email' => $request->email,
+                'nohp' => $request->nohp,
+                'foto' => $request->foto,
+            ]);
+
+        return redirect()->route('datamhs')
             ->with('success', 'Data mahasiswa berhasil diperbarui!');
     }
 
     // Menghapus data mahasiswa
     public function destroy($id)
     {
-        DB::table('mahasiswas')->where('id', $id)->delete();
+        $data = DB::table('mahasiswas')
+            ->where('id', $id)
+            ->first();
 
-        return redirect('/datamahasiswa')
+        if (!$data) {
+            abort(404);
+        }
+
+        DB::table('mahasiswas')
+            ->where('id', $id)
+            ->delete();
+
+        return redirect()->route('datamhs')
             ->with('success', 'Data mahasiswa berhasil dihapus!');
     }
 }
